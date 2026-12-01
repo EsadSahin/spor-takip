@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Spor & Yemekhane Koçu</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex justify-center">
+  <!-- Ana Mobil Kapsayıcı -->
+  <div class="w-full max-w-md min-h-screen flex flex-col bg-zinc-950 relative border-x border-zinc-900">
+
+    <!-- ==================== 1. SEKME: ANA SAYFA ==================== -->
+    <section id="view-home" class="flex-1 px-4 pt-5 pb-28 space-y-4">
+      <!-- Üst Başlık -->
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">4 Günlük Üst / Alt Programı</p>
+          <h1 class="text-xl font-black text-white mt-0.5">Hoş Geldin 💪</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="home-today-badge" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">
+            Bugün
+          </div>
+          <button onclick="openSyncModal()" title="PC Senkronizasyon & Yedek" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 text-sm flex items-center justify-center active:scale-95 transition">
+            🔄
+          </button>
+        </div>
+      </div>
+
+      <!-- TAM SİMETRİK İKİ SERİ KARTI -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Sol Kart: Antrenman Serisi -->
+        <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5">
+              <span>🔥</span>
+              <span>Antrenman Serisi</span>
+            </div>
+            <div id="home-workout-streak" class="text-2xl font-black text-white mt-2">0 gün</div>
+            <div class="text-[11px] font-medium text-zinc-400 mt-0.5 truncate">Planlı gün takibi</div>
+          </div>
+          <button id="home-btn-workout-quick" onclick="toggleTodayWorkoutQuick()" class="w-full py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-zinc-950 font-extrabold text-xs text-center">
+            Bugünü İşaretle
+          </button>
+        </div>
+
+        <!-- Sağ Kart: Temiz Beslenme -->
+        <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
+              <span>🥗</span>
+              <span>Temiz Beslenme</span>
+            </div>
+            <div id="home-clean-streak" class="text-2xl font-black text-white mt-2">0 gün</div>
+            <div class="text-[11px] font-medium text-zinc-400 mt-0.5 truncate">Kaçamak yok takibi</div>
+          </div>
+          <button id="home-btn-clean-toggle" onclick="toggleTodayClean()" class="w-full py-2.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition text-zinc-950 font-extrabold text-xs text-center">
+            Bugünü İşaretle
+          </button>
+        </div>
+      </div>
+
+      <!-- HIZLI TOPLU FOTOĞRAF YÜKLEME ŞERİDİ -->
+      <div id="home-bulk-photo-banner" class="hidden rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3.5 flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-emerald-400">📷 Salon fotoğraflarını tek seferde ekle</div>
+          <div class="text-[11px] text-zinc-400 mt-0.5">WhatsApp görsellerini seç, makinelerle otomatik eşleşsin.</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="triggerBulkPhotoUpload()" class="px-3 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-black active:scale-95 transition">
+            Yükle
+          </button>
+          <button onclick="dismissBulkBanner()" aria-label="Kapat" class="w-7 h-7 rounded-lg bg-zinc-900/80 text-zinc-400 text-xs font-bold flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Haftalık 4 Günlük Program Seçici + Başlat Kartı -->
+      <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-extrabold text-white">Haftalık Program</h2>
+          <span id="home-week-progress" class="text-xs font-bold text-emerald-400">0 / 4 Gün</span>
+        </div>
+
+        <div id="home-day-pills" class="grid grid-cols-4 gap-2"></div>
+
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div id="home-selected-day-title" class="text-base font-black text-white">Salı · Üst Vücut A</div>
+              <div id="home-selected-day-sub" class="text-xs text-zinc-400 mt-0.5">6 Hareket + 30 dk Kardiyo (~80 dk)</div>
+            </div>
+            <span id="home-selected-day-status" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-zinc-800 text-zinc-300 shrink-0">Hazır</span>
+          </div>
+
+          <button onclick="startSelectedWorkout()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] transition text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+            <span>▶</span>
+            <span id="home-start-btn-text">Antrenmana Başla</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kilo Hedefi Takip Kartı -->
+      <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-extrabold text-zinc-300">⚖️ Kilo Hedefi</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Başlangıç: 107 kg · Hedef: 90 kg</div>
+          </div>
+          <button onclick="openWeightModal()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white active:scale-95 transition">
+            Güncelle
+          </button>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span id="home-current-weight" class="text-2xl font-black text-white">107.0 kg</span>
+          <span id="home-weight-diff" class="text-xs font-bold text-emerald-400">Hedefe 17.0 kg</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-zinc-950 overflow-hidden border border-zinc-800">
+          <div id="home-weight-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 4%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SEKME: TEK HAREKET ANTRENMAN ==================== -->
+    <section id="view-workout" class="hidden flex-1 px-4 pt-4 pb-28 space-y-4">
+      <!-- Üst Bilgi ve Hareket Değiştir -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="wo-day-label" class="text-xs font-extrabold text-emerald-400 truncate">Salı · Üst Vücut A</div>
+          <div id="wo-progress-text" class="text-sm font-black text-white mt-0.5">Hareket 1 / 6</div>
+        </div>
+        <button onclick="openExerciseSwitcher()" class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-extrabold text-zinc-200 active:scale-95 transition shrink-0">
+          ⇄ Değiştir
+        </button>
+      </div>
+
+      <!-- İlerleme Çubuğu -->
+      <div class="w-full h-2 rounded-full bg-zinc-900 overflow-hidden">
+        <div id="wo-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Aktif Hareket Kartı -->
+      <div id="wo-active-card" class="rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden space-y-0">
+        <!-- Makine Görseli -->
+        <div class="relative w-full h-52 bg-zinc-950 flex items-center justify-center border-b border-zinc-800">
+          <img id="wo-machine-img" src="" alt="Makine" class="hidden w-full h-full object-cover" />
+          <div id="wo-machine-svg-wrap" class="w-full h-full flex items-center justify-center"></div>
+          <span id="wo-machine-no" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-black">18 No</span>
+          <button id="wo-photo-btn" onclick="triggerCurrentExercisePhoto()" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-zinc-950/90 backdrop-blur-sm border border-zinc-700 text-xs font-bold text-white active:scale-95">
+            📷 Fotoğraf Ekle
+          </button>
+        </div>
+
+        <!-- Hareket Detayları -->
+        <div class="p-4 space-y-4">
+          <div>
+            <h2 id="wo-ex-name" class="text-lg font-black text-white leading-tight">Plakalı Göğüs Pres</h2>
+            <p id="wo-ex-target" class="text-xs font-bold text-zinc-400 mt-1">Hedef: 4 Set × 10-12 Tekrar · 90 sn Dinlenme</p>
+          </div>
+
+          <!-- Koltuk / Tutuş Ayarı -->
+          <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3">
+            <div class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wide">⚙️ Makine & Tutuş Ayarı</div>
+            <p id="wo-ex-setup" class="text-xs text-zinc-200 mt-1 leading-relaxed"></p>
+          </div>
+
+          <!-- Akıllı Koç Önerisi (Önceki antrenman kararına göre) -->
+          <div id="wo-coach-box" class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3">
+            <div class="text-[11px] font-extrabold text-emerald-400 uppercase tracking-wide">🧠 Koç Kilo Önerisi</div>
+            <p id="wo-coach-text" class="text-xs text-zinc-200 mt-1 leading-relaxed">İlk kayıt: Orta zorlukta bir ağırlıkla başla, set sonrası sistem sonraki haftayı hesaplasın.</p>
+          </div>
+
+          <!-- Set Noktaları -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-zinc-400">Aktif Set</span>
+              <span id="wo-set-counter" class="text-white">Set 1 / 4</span>
+            </div>
+            <div id="wo-set-dots" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Ana Aksiyon Butonu -->
+          <button onclick="openRestAndLogModal()" class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] transition text-zinc-950 font-black text-base shadow-lg shadow-emerald-500/20">
+            Seti Tamamladım ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Kardiyo ve Bitiş Kartı (Tüm Ağırlıklar Bitince Görünür) -->
+      <div id="wo-cardio-card" class="hidden space-y-4">
+        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-5 text-center space-y-2">
+          <div class="text-3xl">🏆</div>
+          <h2 class="text-lg font-black text-white">Ağırlık Kısmı Tamamlandı!</h2>
+          <p class="text-xs text-zinc-300">Şimdi 30 dakikalık yağ yakımı kardiyosuna geçebilirsin.</p>
+        </div>
+
+        <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <span class="text-2xl">⛰️</span>
+            <div>
+              <div class="text-sm font-extrabold text-white">15 dk Eğimli Yürüyüş</div>
+              <p class="text-xs text-zinc-400 mt-0.5">15 eğim / 5.5 hızda tutunmadan yürüyüş (zorlanırsan hızı düşür).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <span class="text-2xl">🚴‍♂️</span>
+            <div>
+              <div class="text-sm font-extrabold text-white">15 dk Orta Dirençte Bisiklet</div>
+              <p class="text-xs text-zinc-400 mt-0.5">Orta dirençte, tempolu ve kesintisiz pedal çevir.</p>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="finishWorkoutDay()" class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] transition text-zinc-950 font-black text-base shadow-lg shadow-emerald-500/20">
+          Antrenmanı Bitir & Seriye Ekle 🔥
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEKME: YEMEKHANE REHBERİ ==================== -->
+    <section id="view-dining" class="hidden flex-1 px-4 pt-5 pb-28 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl font-black text-white">Yemekhane Rehberi</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Aralık ayı menüsü · Ne yiyeceğini düşünme.</p>
+        </div>
+        <button onclick="openMenuPasteModal()" class="px-3 py-2 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-black active:scale-95 transition shrink-0">
+          + Menü Ekle
+        </button>
+      </div>
+
+      <!-- KAYDIRILABİLİR GÜN ŞERİDİ + SOL/SAĞ OKLAR -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="scrollDiningDays(-180)" aria-label="Önceki günler" class="w-9 h-12 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-black text-lg flex items-center justify-center shrink-0 active:scale-95">
+          ‹
+        </button>
+        <div id="dining-days-strip" class="flex-1 flex gap-2 overflow-x-auto no-scrollbar py-1 scroll-smooth"></div>
+        <button onclick="scrollDiningDays(180)" aria-label="Sonraki günler" class="w-9 h-12 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 font-black text-lg flex items-center justify-center shrink-0 active:scale-95">
+          ›
+        </button>
+      </div>
+
+      <!-- Renk Kodları Özeti -->
+      <div class="grid grid-cols-3 gap-2 text-[11px] font-bold">
+        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-2 text-center text-emerald-400">🟢 Bunu Seç</div>
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-2 text-center text-amber-400">🟡 Yarım Porsiyon</div>
+        <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 p-2 text-center text-rose-400">🔴 Pas Geç</div>
+      </div>
+
+      <!-- Seçili Günün Kahvaltı + Akşam Yemeği Karar Rehberi -->
+      <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="dining-selected-title" class="text-sm font-black text-white">1 Aralık Menüsü</h2>
+          <span id="dining-day-note" class="text-[11px] font-bold text-emerald-400">Seçilmiş Plan</span>
+        </div>
+        <div id="dining-coach-tip" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200 leading-relaxed"></div>
+        <div id="dining-items-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Günlük Temiz Beslenme Onayı -->
+      <button id="dining-clean-btn" onclick="toggleTodayClean()" class="w-full py-3.5 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-sm active:scale-[0.98] transition">
+        🥗 Bugün Kaçamak Yapmadım (Seriye Ekle)
+      </button>
+    </section>
+
+    <!-- ==================== 4. SEKME (EN SAĞDA): ALET REHBERİ ==================== -->
+    <section id="view-machines" class="hidden flex-1 px-4 pt-5 pb-28 space-y-4">
+      <div>
+        <h1 class="text-xl font-black text-white">Alet Rehberi</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Salondaki makinelerin fotoğrafları ve koltuk/tutuş ayarları.</p>
+      </div>
+
+      <!-- TOPLU FOTOĞRAF YÜKLEME & OTOMATİK EŞLEŞTİRME BUTONU -->
+      <button onclick="triggerBulkPhotoUpload()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] transition text-zinc-950 font-black text-xs shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+        <span>📂</span>
+        <span>Toplu Fotoğraf Yükle (Otomatik Eşleştir)</span>
+      </button>
+
+      <!-- Arama -->
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm">🔍</span>
+        <input id="machine-search-input" type="text" placeholder="Makine no, isim veya kas ara (örn: 18, 27, Leg)..." oninput="renderMachinesView()" class="w-full bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-zinc-500 outline-none" />
+      </div>
+
+      <!-- Kategori Filtresi -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="setMachineFilter('all')" id="mfilter-all" class="py-2 rounded-xl text-xs font-extrabold border transition">Tümü (16)</button>
+        <button onclick="setMachineFilter('upper')" id="mfilter-upper" class="py-2 rounded-xl text-xs font-extrabold border transition">Üst Vücut</button>
+        <button onclick="setMachineFilter('lower')" id="mfilter-lower" class="py-2 rounded-xl text-xs font-extrabold border transition">Alt Vücut</button>
+      </div>
+
+      <div id="machines-grid" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== ALT NAVİGASYON (Alet Rehberi En Sağda) ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800 px-2 py-2 grid grid-cols-4 gap-1 z-30">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <span class="text-lg">🏠</span>
+        <span class="text-[10px] font-extrabold mt-0.5">Ana Sayfa</span>
+      </button>
+      <button onclick="switchTab('workout')" id="nav-workout" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <span class="text-lg">🏋️</span>
+        <span class="text-[10px] font-extrabold mt-0.5">Antrenman</span>
+      </button>
+      <button onclick="switchTab('dining')" id="nav-dining" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <span class="text-lg">🍽️</span>
+        <span class="text-[10px] font-extrabold mt-0.5">Yemekhane</span>
+      </button>
+      <button onclick="switchTab('machines')" id="nav-machines" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <span class="text-lg">⚙️</span>
+        <span class="text-[10px] font-extrabold mt-0.5">Alet Rehberi</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAM EKRAN ZORUNLU DİNLENME & KAYIT MODALI ==================== -->
+    <div id="rest-modal" class="hidden fixed inset-0 z-50 bg-zinc-950 flex justify-center overflow-y-auto">
+      <div class="w-full max-w-md min-h-screen px-4 py-5 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <!-- Üst Başlık ve Sayaç -->
+          <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 text-center space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">⏱️ Zorunlu Dinlenme Süresi</div>
+            <div id="rest-timer-display" class="text-5xl font-black text-white tabular-nums tracking-tight">01:30</div>
+            <div id="rest-timer-status" class="text-xs font-semibold text-zinc-400">Kasların toparlanıyor, bu arada setini kaydet.</div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button onclick="adjustRestTimer(-15)" class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-200 active:scale-95">-15 sn</button>
+              <button onclick="adjustRestTimer(15)" class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-200 active:scale-95">+15 sn</button>
+            </div>
+          </div>
+
+          <!-- Kilo Seçici (Tek Tık Çipler + Yeni Ekle) -->
+          <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-zinc-300">🏋️ Kaç kg ile yaptın?</span>
+              <span id="rest-selected-weight-badge" class="text-xs font-black text-emerald-400">Seçilmedi</span>
+            </div>
+            <div id="rest-weight-chips" class="flex flex-wrap gap-2"></div>
+            <div class="flex gap-2">
+              <input id="rest-custom-weight-input" type="number" step="0.5" placeholder="Yeni kilo (örn: 35)" class="flex-1 bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none" />
+              <button onclick="addCustomWeightChip()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-extrabold text-white active:scale-95">+ Ekle</button>
+            </div>
+          </div>
+
+          <!-- Tekrar Seçici -->
+          <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-zinc-300">🔁 Kaç tekrar yaptın?</span>
+              <span id="rest-selected-reps-badge" class="text-xs font-black text-emerald-400">12 Tekrar</span>
+            </div>
+            <div id="rest-reps-chips" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Zorluk Hissi -->
+          <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+            <div class="text-xs font-extrabold text-zinc-300">💬 Set nasıl hissettirdi?</div>
+            <div id="rest-feel-chips" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Koç Kararı Kutusu (Kaydedince görünür) -->
+          <div id="rest-decision-box" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/40 p-3.5 space-y-1">
+            <div class="text-xs font-black text-emerald-400">✅ Set Kaydedildi · Koç Kararı</div>
+            <p id="rest-decision-text" class="text-xs text-zinc-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Alt Zorunlu Dinlenme Butonu -->
+        <div class="pt-2 pb-4">
+          <button id="rest-action-btn" onclick="handleRestModalAction()" class="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] transition text-zinc-950 font-black text-sm shadow-lg">
+            Seti Kaydet (Dinlenme Devam Eder)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HAREKET DEĞİŞTİRİCİ MODALI ==================== -->
+    <div id="switcher-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-3">
+      <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-4 space-y-3 max-h-[80vh] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-white">Hareket Seç / Değiştir</h3>
+          <button onclick="closeModal('switcher-modal')" class="w-8 h-8 rounded-xl bg-zinc-800 text-zinc-300 font-bold">✕</button>
+        </div>
+        <p class="text-xs text-zinc-400">Makine doluysa sıradaki başka bir harekete geçebilirsin.</p>
+        <div id="switcher-list" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- ==================== YEMEKHANE MENÜ YAPIŞTIR MODALI ==================== -->
+    <div id="menu-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-3">
+      <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="menu-modal-title" class="text-base font-black text-white">Menü Yapıştır</h3>
+          <button onclick="closeModal('menu-modal')" class="w-8 h-8 rounded-xl bg-zinc-800 text-zinc-300 font-bold">✕</button>
+        </div>
+        <p class="text-xs text-zinc-400">Seçili günün yemeklerini her satıra bir yemek gelecek şekilde yapıştır. Sistem otomatik renklendirecek.</p>
+        <textarea id="menu-paste-textarea" rows="6" placeholder="Örn:&#10;Mercimek Çorbası&#10;Izgara Tavuk Göğsü&#10;Pirinç Pilavı&#10;Cacık&#10;Revani Tatlısı" class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl p-3 text-sm text-white outline-none"></textarea>
+        <button onclick="savePastedMenu()" class="w-full py-3.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm active:scale-95 transition">
+          Kaydet & Otomatik Sınıflandır
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== KİLO GÜNCELLEME MODALI ==================== -->
+    <div id="weight-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-zinc-900 border border-zinc-800 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-white">Güncel Kilonu Gir</h3>
+          <button onclick="closeModal('weight-modal')" class="w-8 h-8 rounded-xl bg-zinc-800 text-zinc-300 font-bold">✕</button>
+        </div>
+        <input id="weight-modal-input" type="number" step="0.1" class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-4 py-3 text-lg font-black text-white outline-none" />
+        <button onclick="saveCurrentWeight()" class="w-full py-3.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm active:scale-95 transition">
+          Kiloyu Kaydet
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== PC SENKRONİZASYON & YEDEK MODALI ==================== -->
+    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-zinc-900 border border-zinc-800 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-white">🔄 PC Senkronizasyon</h3>
+          <button onclick="closeModal('sync-modal')" class="w-8 h-8 rounded-xl bg-zinc-800 text-zinc-300 font-bold">✕</button>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Tüm ağırlık kayıtlarını, serilerini ve yemekhane menülerini tek bir <strong>.json</strong> dosyası olarak indirip bilgisayarla eşitleyebilirsin.
+        </p>
+        <div class="space-y-2.5">
+          <button onclick="exportSyncJson()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs active:scale-95 transition flex items-center justify-center gap-2">
+            <span>⬇️</span>
+            <span>Verileri İndir (spor-verilerim.json)</span>
+          </button>
+          <button onclick="triggerSyncImport()" class="w-full py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-extrabold text-xs active:scale-95 transition flex items-center justify-center gap-2">
+            <span>⬆️</span>
+            <span>Yedek Dosyası Yükle (.json)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Bildirimi -->
+    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[90%] px-4 py-3 rounded-2xl bg-zinc-900 border border-emerald-500/50 text-xs font-extrabold text-white shadow-2xl text-center"></div>
+  </div>
+
+  <!-- Gizli Fotoğraf Yükleyici & Sıkıştırma Canvas -->
+  <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+  <input type="file" id="bulk-photo-input" accept="image/*" multiple class="hidden" onchange="handleBulkPhotoUpload(event)" />
+  <input type="file" id="sync-file-input" accept=".json,application/json" class="hidden" onchange="importSyncJson(event)" />
+  <canvas id="photo-canvas" class="hidden"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. MAKİNE LİSTESİ, WHATSAPP DOSYA EŞLEŞTİRMELERİ & RENKLİ SVG ÇİZİMLERİ
+    // =========================================================================
+    const MACHINES = [
+      { id: 'iso-chest-press', no: 'Sarı Plakalı', name: 'Plakalı Göğüs Pres (Sarı Kollu)', category: 'upper', muscle: 'Göğüs, Arka Kol', defaultWeights: [20, 30, 40, 50], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.49 (2).jpeg', setup: 'Koltuk tutamaçlar orta göğüs hizasında, kürek kemikleri sehpaya sabit.' },
+      { id: 'chest-press-18', no: '18 No', name: '18 No Chest Press (Kablolu)', category: 'upper', muscle: 'Göğüs, Arka Kol', defaultWeights: [25, 35, 45, 55], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.51.jpeg', setup: 'Sırt tam yaslı, omuzlar aşağıda, dirsekleri kilitlemeden ileri it.' },
+      { id: 'lat-pulldown-3', no: '3 No', name: '3 No Lat Pulldown (Kablolu)', category: 'upper', muscle: 'Sırt, Kanat', defaultWeights: [30, 40, 50, 60], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.50 (1).jpeg', setup: 'Diz minderini sıkı kilitle, barı omuzdan geniş kavra, dirseklerle üst göğse çek.' },
+      { id: 'iso-lat-pulldown', no: 'Sarı Plakalı', name: 'Plakalı Iso-Lateral Lat Pulldown (Sarı Kollu)', category: 'upper', muscle: 'Sırt, Kanat', defaultWeights: [20, 30, 40, 50], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.49 (1).jpeg', setup: 'Diz minderi sabit, göğüs dik, sarı kolları kontrollü aşağı çek.' },
+      { id: 'seated-row-5', no: '5 No', name: '5 No Seated Cable Row', category: 'upper', muscle: 'Orta Sırt', defaultWeights: [30, 40, 50, 60], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.49 (3).jpg', setup: 'Dizler hafif bükülü, bel dik, aparatı göbek hizasına çekip sırtı sıkıştır.' },
+      { id: 'butterfly-4', no: '4 No', name: '4 No Butterfly (Kelebek)', category: 'upper', muscle: 'Göğüs', defaultWeights: [20, 30, 40, 50], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.50 (2).jpeg', setup: 'Ön kollarını minderlere tam yasla, dirsekler omuz hizasında göğsü ortada sıkıştır.' },
+      { id: 'pec-deck-27', no: '27 No', name: '27 No Pec Deck / Ters Kelebek', category: 'upper', muscle: 'Göğüs / Arka Omuz', defaultWeights: [20, 30, 40, 50], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.38.jpeg', setup: 'Göğüs için kollar göğüs hizasında birleştir; arka omuz için yüzün mindere dönük geriye aç.' },
+      { id: 'lateral-raise', no: 'Sarı Kollu', name: 'Lateral Raise Makinesi (Sarı Kollu)', category: 'upper', muscle: 'Yan Omuz', defaultWeights: [10, 15, 20, 25], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.40.jpeg', setup: 'Koltuk omuz eklemi makine ekseniyle hizalı, dirseklerle yanlara kaldır.' },
+      { id: 'cable-station-6', no: '6 No', name: '6 No Kablo İstasyonu & Halat', category: 'upper', muscle: 'Arka Kol, Ön Kol', defaultWeights: [15, 20, 25, 30], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.37.jpeg', setup: 'Dirsekleri gövdene kilitle, altta halatı iki yana açarak arka kolu sık.' },
+      { id: 'biceps-curl-23', no: '23 No', name: '23 No Biceps / Preacher Curl', category: 'upper', muscle: 'Ön Kol (Biceps)', defaultWeights: [15, 20, 25, 30], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.39.jpeg', setup: 'Koltuk altların mindere tam oturacak yükseklikte, omuzları kaldırmadan bük.' },
+      { id: 'vertical-leg-press', no: 'Sarı Platform', name: 'Dikey Leg Press / Hack Squat (Sarı Platformlu)', category: 'lower', muscle: 'Ön Bacak, Kalça', defaultWeights: [40, 60, 80, 100], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.51 (2).jpg', setup: 'Ayaklar omuz genişliğinde (Pazar günü biraz yukarıda), topuktan it, dizleri kilitleme.' },
+      { id: 'leg-ext-15', no: '15 No', name: '15 No Leg Extension / Leg Curl', category: 'lower', muscle: 'Ön Bacak', defaultWeights: [25, 35, 45, 55], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.51 (1).jpg', setup: 'Diz eklemi makine ekseniyle hizalı, üst noktada 1 saniye sıkıştır.' },
+      { id: 'lying-leg-curl', no: 'Turuncu', name: 'Plakalı Lying Leg Curl (Turuncu)', category: 'lower', muscle: 'Arka Bacak', defaultWeights: [15, 20, 30, 40], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.53.jpeg', setup: 'Minder ayak bileğinin hemen üstünde, kalçayı sehpadan kaldırmadan çek.' },
+      { id: 'calf-raise', no: 'Sarı Kollu', name: 'Plakalı Seated Calf Raise (Sarı Kollu)', category: 'lower', muscle: 'Baldır (Kalf)', defaultWeights: [20, 30, 40, 50], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.52 (3).jpeg', setup: 'Diz minderi sıkı, topukları iyice aşağı indirip parmak ucunda yüksel.' },
+      { id: 'hip-adductor', no: 'İç-Dış Bacak', name: 'Hip Adductor / Abductor', category: 'lower', muscle: 'İç & Dış Bacak', defaultWeights: [25, 35, 45, 55], imageFile: 'WhatsApp Image 2026-12-01 at 13.29.52 (1).jpeg', setup: 'Sırt tam yaslı, kontrollü açıp kapatarak iç/dış bacağı hisset.' },
+      { id: 'bench-db-19', no: '19 No Sehpa', name: '19 No Sehpa & Dambıllar', category: 'upper', muscle: 'Göğüs, Omuz, Kol', defaultWeights: [10, 12.5, 15, 17.5], imageFile: null, setup: 'Üst göğüs için 30° eğim, omuz pres için 85° dik; belini sehpaya yasla.' }
+    ];
+
+    // 4 Günlük Üst / Alt Vücut Programı
+    const WORKOUT_DAYS = [
+      {
+        id: 'tue', short: 'Salı', jsDay: 2, title: 'Salı · Üst Vücut A', subtitle: 'Temel İtiş ve Çekiş',
+        exercises: [
+          { id: 'tue-1', machineId: 'iso-chest-press', name: 'Plakalı Göğüs Pres (veya 18 No)', sets: 4, reps: '10-12', rest: 90, setup: 'Koltuk tutamaçlar orta göğüs hizasında, kürek kemiklerini geriye sabitle.' },
+          { id: 'tue-2', machineId: 'lat-pulldown-3', name: '3 No Kablolu Lat Pulldown', sets: 4, reps: '10-12', rest: 90, setup: 'Diz minderini sıkı kilitle, dirseklerle üst göğüs hizana doğru çek.' },
+          { id: 'tue-3', machineId: 'seated-row-5', name: '5 No Seated Cable Row', sets: 3, reps: '10-12', rest: 90, setup: 'Bel dik, aparatı göbek hizasına çekip kürek kemiklerini sıkıştır.' },
+          { id: 'tue-4', machineId: 'lateral-raise', name: 'Sarı Kollu Lateral Raise (Yan Omuz)', sets: 3, reps: '12-15', rest: 60, setup: 'Omuz eklemini makine ekseniyle hizala, dirseklerinle yanlara aç.' },
+          { id: 'tue-5', machineId: 'cable-station-6', name: '6 No Halatla Triceps Pushdown', sets: 3, reps: '12-15', rest: 60, setup: 'Dirsekleri gövdeye sabitle, altta halatı iki yana açarak arka kolu sık.' },
+          { id: 'tue-6', machineId: 'biceps-curl-23', name: '23 No Biceps Curl Makinesi', sets: 3, reps: '10-12', rest: 60, setup: 'Koltuk altların mindere tam otursun, omuzlarını oynatmadan bük.' }
+        ]
+      },
+      {
+        id: 'wed', short: 'Çarş', jsDay: 3, title: 'Çarşamba · Alt Vücut A', subtitle: 'Ön Bacak ve Kalça Odaklı',
+        exercises: [
+          { id: 'wed-1', machineId: 'vertical-leg-press', name: 'Dikey Leg Press / Hack Squat', sets: 4, reps: '10-12', rest: 90, setup: 'Ayaklar omuz genişliğinde, topuklardan güç alarak it, dizleri kilitleme.' },
+          { id: 'wed-2', machineId: 'lying-leg-curl', name: 'Turuncu Plakalı Lying Leg Curl', sets: 3, reps: '10-12', rest: 75, setup: 'Minder ayak bileğinin hemen üstünde, kalçayı kaldırmadan çek.' },
+          { id: 'wed-3', machineId: 'leg-ext-15', name: '15 No Leg Extension', sets: 3, reps: '12-15', rest: 60, setup: 'Diz eklemi dönme ekseniyle hizalı, üst noktada 1 saniye sık.' },
+          { id: 'wed-4', machineId: 'hip-adductor', name: 'Hip Adductor / Abductor', sets: 3, reps: '15', rest: 60, setup: 'Sırt tam yaslı, kontrollü tempo ile iç/dış bacağı çalıştır.' },
+          { id: 'wed-5', machineId: 'calf-raise', name: 'Plakalı Seated Calf Raise', sets: 3, reps: '15', rest: 60, setup: 'Topukları tamamen aşağı indirip parmak ucunda tepeye kadar yüksel.' },
+          { id: 'wed-6', machineId: null, name: 'Plank (Karın)', sets: 3, reps: '30-45 sn', rest: 60, setup: 'Dirsekler omuz altında, kalça düşmeden ve kalkmadan gövdeyi düz tut.' }
+        ]
+      },
+      {
+        id: 'fri', short: 'Cuma', jsDay: 5, title: 'Cuma · Üst Vücut B', subtitle: 'Farklı Açılar ve Omuz',
+        exercises: [
+          { id: 'fri-1', machineId: 'iso-lat-pulldown', name: 'Sarı Plakalı Iso-Lateral Pulldown', sets: 4, reps: '10-12', rest: 90, setup: 'Diz minderi sabit, göğüs dik, sarı kolları kontrollü aşağı çek.' },
+          { id: 'fri-2', machineId: 'bench-db-19', name: '19 No Sehpa Dambıl Üst Göğüs Pres', sets: 4, reps: '10-12', rest: 90, setup: 'Sehpayı 30° eğime al, dambılları göğüs üst hizasında kontrollü it.' },
+          { id: 'fri-3', machineId: 'pec-deck-27', name: '27 No Pec Deck (Göğüs Sıkıştırma)', sets: 3, reps: '12-15', rest: 60, setup: 'Kollar hafif bükülü, göğüs hizasında ortada birleştirip 1 sn sık.' },
+          { id: 'fri-4', machineId: 'pec-deck-27', name: '27 No Ters Kelebek (Arka Omuz)', sets: 3, reps: '12-15', rest: 60, setup: 'Yüzün mindere dönük otur, kolları omuz hizasında geriye doğru aç.' },
+          { id: 'fri-5', machineId: 'bench-db-19', name: 'Oturarak Dambıl Omuz Pres', sets: 3, reps: '10-12', rest: 75, setup: 'Sehpa 85° dik, karın sıkı, dambılları baş üstüne kontrollü it.' },
+          { id: 'fri-6', machineId: 'cable-station-6', name: 'Hammer Curl + Baş Üstü Triceps', sets: 3, reps: '12', rest: 60, setup: 'Dambılla çekiç tutuşu ön kol, ardından halatla baş üstü arka kol.' }
+        ]
+      },
+      {
+        id: 'sun', short: 'Pazar', jsDay: 0, title: 'Pazar · Alt Vücut B', subtitle: 'Arka Bacak Odaklı',
+        exercises: [
+          { id: 'sun-1', machineId: 'vertical-leg-press', name: 'Dikey Leg Press (Ayaklar Yukarıda)', sets: 4, reps: '10-12', rest: 90, setup: 'Ayakları platformda bir tık yukarı koyarak arka bacak ve kalçaya odaklan.' },
+          { id: 'sun-2', machineId: 'lying-leg-curl', name: 'Turuncu Lying Leg Curl (veya 15 No)', sets: 4, reps: '10-12', rest: 75, setup: 'Kalça sehpadan kalkmadan yavaşça çekip kontrollü bırak.' },
+          { id: 'sun-3', machineId: 'bench-db-19', name: 'Dambıl Romanian Deadlift (RDL)', sets: 3, reps: '10-12', rest: 90, setup: 'Dizler hafif kırık, bel düz, kalçayı geriye iterek dambılları diz altına indir.' },
+          { id: 'sun-4', machineId: 'leg-ext-15', name: '15 No Leg Extension', sets: 3, reps: '12-15', rest: 60, setup: 'Üst noktada ön bacağı 1 saniye sık, ağırlığı çarpmadan indir.' },
+          { id: 'sun-5', machineId: 'calf-raise', name: 'Plakalı Seated Calf Raise', sets: 3, reps: '15', rest: 60, setup: 'Tam esneme ve tam tepe sıkıştırması ile 15 tekrar.' },
+          { id: 'sun-6', machineId: null, name: 'Mekik veya Deadbug', sets: 3, reps: '15', rest: 60, setup: 'Bel boşluğunu yere bastır, nefes vererek karın kaslarını sıkıştır.' }
+        ]
+      }
+    ];
+
+    // Örnek Yemekhane Menüleri (Aralık ayı günleri için)
+    const SAMPLE_MENUS = [
+      ['Mercimek Çorbası', 'Izgara Tavuk Göğsü', 'Pirinç Pilavı', 'Mevsim Salata', 'Yoğurt'],
+      ['Domates Çorbası', 'Kuru Fasulye', 'Bulgur Pilavı', 'Cacık', 'Revani Tatlısı'],
+      ['Yayla Çorbası', 'Izgara Köfte', 'Makarna', 'Ayran', 'Çoban Salata'],
+      ['Ezogelin Çorbası', 'Etli Nohut', 'Şehriyeli Pilav', 'Yoğurt', 'Su Böreği'],
+      ['Tavuk Suyu Çorba', 'Fırın Tavuk But', 'Patates Püresi', 'Salata', 'Sütlaç']
+    ];
+
+    // Dosya adından makine ID'sini otomatik tanıyan eşleştirici
+    function matchFilenameToMachineId(filename) {
+      const f = (filename || '').toLowerCase();
+      if (f.includes('13.29.39')) return 'biceps-curl-23';
+      if (f.includes('13.29.40') && !f.includes('(1)')) return 'lateral-raise';
+      if (f.includes('13.29.49 (1)')) return 'iso-lat-pulldown';
+      if (f.includes('13.29.49 (2)')) return 'iso-chest-press';
+      if (f.includes('13.29.49 (3)')) return 'seated-row-5';
+      if (f.includes('13.29.37')) return 'cable-station-6';
+      if (f.includes('13.29.38')) return 'pec-deck-27';
+      if (f.includes('13.29.52 (3)')) return 'calf-raise';
+      if (f.includes('13.29.50 (1)')) return 'lat-pulldown-3';
+      if (f.includes('13.29.50 (2)')) return 'butterfly-4';
+      if (f.includes('13.29.51 (1)')) return 'leg-ext-15';
+      if (f.includes('13.29.51 (2)')) return 'vertical-leg-press';
+      if (f.includes('13.29.51') && !f.includes('(1)') && !f.includes('(2)') && !f.includes('(3)')) return 'chest-press-18';
+      if (f.includes('13.29.52 (1)')) return 'hip-adductor';
+      if (f.includes('13.29.53') && !f.includes('(1)')) return 'lying-leg-curl';
+      return null;
+    }
+
+    // 3 katmanlı görsel kaynağı: 1) Kayıtlı Fotoğraf -> 2) images/ klasörü -> 3) Renkli SVG
+    function getMachineImageSrc(machineId) {
+      if (!machineId) return null;
+      if (state.machinePhotos && state.machinePhotos[machineId]) {
+        return state.machinePhotos[machineId];
+      }
+      const m = MACHINES.find(x => x.id === machineId);
+      if (m && m.imageFile) {
+        return `images/${encodeURI(m.imageFile)}`;
+      }
+      return null;
+    }
+
+    // Salondaki makinelerin gerçek renklerine uygun özel SVG çizimleri
+    function getMachineSvg(machineId) {
+      const wrap = (inner, label) => `
+        <div class="flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <svg viewBox="0 0 160 110" class="w-40 h-28 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            ${inner}
+          </svg>
+          <span class="text-[11px] font-bold text-zinc-400">${label}</span>
+        </div>
+      `;
+
+      // Sarı kollu plakalı makineler
+      if (['iso-chest-press', 'iso-lat-pulldown', 'lateral-raise', 'vertical-leg-press', 'calf-raise'].includes(machineId)) {
+        return wrap(`
+          <rect x="20" y="92" width="120" height="8" rx="4" fill="#27272a"/>
+          <rect x="42" y="20" width="12" height="76" rx="4" fill="#3f3f46"/>
+          <rect x="106" y="20" width="12" height="76" rx="4" fill="#3f3f46"/>
+          <path d="M50 32 L110 32 L124 62" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="66" y="56" width="28" height="30" rx="5" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+          <circle cx="48" cy="40" r="10" fill="#18181b" stroke="#facc15" stroke-width="3"/>
+          <circle cx="112" cy="40" r="10" fill="#18181b" stroke="#facc15" stroke-width="3"/>
+        `, 'Sarı Plakalı Makine');
+      }
+
+      // Turuncu Lying Leg Curl
+      if (machineId === 'lying-leg-curl') {
+        return wrap(`
+          <rect x="18" y="88" width="124" height="8" rx="4" fill="#27272a"/>
+          <rect x="30" y="52" width="76" height="14" rx="6" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+          <path d="M98 58 L128 36" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="128" cy="36" r="9" fill="#18181b" stroke="#f97316" stroke-width="3"/>
+          <rect x="44" y="66" width="10" height="24" rx="3" fill="#f97316"/>
+          <rect x="86" y="66" width="10" height="24" rx="3" fill="#f97316"/>
+        `, 'Turuncu Plakalı Leg Curl');
+      }
+
+      // Kablolu istasyonlar (Lat Pulldown, Row, Cable, Chest Press, Leg Ext, Adductor)
+      if (['chest-press-18', 'lat-pulldown-3', 'seated-row-5', 'butterfly-4', 'pec-deck-27', 'cable-station-6', 'biceps-curl-23', 'leg-ext-15', 'hip-adductor'].includes(machineId)) {
+        return wrap(`
+          <rect x="24" y="92" width="112" height="8" rx="4" fill="#27272a"/>
+          <rect x="36" y="16" width="38" height="78" rx="5" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+          <rect x="44" y="34" width="22" height="48" rx="2" fill="#3f3f46"/>
+          <line x1="44" y1="44" x2="66" y2="44" stroke="#18181b" stroke-width="2"/>
+          <line x1="44" y1="54" x2="66" y2="54" stroke="#18181b" stroke-width="2"/>
+          <line x1="44" y1="64" x2="66" y2="64" stroke="#18181b" stroke-width="2"/>
+          <path d="M55 24 L112 24 L112 52" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+          <rect x="92" y="62" width="34" height="10" rx="4" fill="#78350f"/>
+          <rect x="104" y="72" width="10" height="20" rx="3" fill="#52525b"/>
+        `, 'Kablolu İstasyon');
+      }
+
+      // Sehpa ve Dambıl
+      if (machineId === 'bench-db-19') {
+        return wrap(`
+          <rect x="28" y="88" width="104" height="8" rx="4" fill="#27272a"/>
+          <path d="M40 72 L96 72 L120 42" stroke="#52525b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="52" y="72" width="10" height="18" rx="3" fill="#3f3f46"/>
+          <rect x="92" y="72" width="10" height="18" rx="3" fill="#3f3f46"/>
+          <rect x="40" y="32" width="34" height="6" rx="3" fill="#10b981"/>
+          <rect x="34" y="24" width="8" height="22" rx="3" fill="#e4e4e7"/>
+          <rect x="72" y="24" width="8" height="22" rx="3" fill="#e4e4e7"/>
+        `, '19 No Sehpa & Dambıl');
+      }
+
+      // Vücut ağırlığı (Plank / Karın)
+      return wrap(`
+        <rect x="24" y="84" width="112" height="8" rx="4" fill="#10b981" fill-opacity="0.35"/>
+        <circle cx="114" cy="44" r="9" fill="#10b981"/>
+        <path d="M44 78 L80 56 L108 56" stroke="#e4e4e7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M104 56 L104 78 L116 78" stroke="#e4e4e7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      `, 'Vücut Ağırlığı / Karın');
+    }
+
+    // 1-31 Aralık 2026 KYK Kahvaltı & Akşam Yemeği - Hedefe Özel Seçilmiş Karar Rehberi
+    const DECEMBER_DINING_PLAN = {
+      1: {
+        breakfast: { eat: ['Kaşarlı Omlet', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & 500 ml Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Sosis Kızartma', 'Dereotlu Poğaça'] },
+        dinner: { eat: ['Tavuk Yahni (Suyunu süz, etini ye)'], limit: ['Mercimek Çorbası', 'Makarna (Yarım Porsiyon)'], avoid: ['Çikolatalı Yaş Pasta'] }
+      },
+      2: {
+        tip: '💡 Bugün akşam et/tavuk yok (baklagil günü). Antrenman sonrası protein açığını kapatmak için 1 kase süzme yoğurt, 2 haşlanmış yumurta veya 1 kutu ton balığı ekle.',
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Yöresel Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kavurması', 'Simit'] },
+        dinner: { eat: ['Etsiz Kuru Fasulye', 'Tutmaç Çorbası', 'Karışık Turşu'], limit: ['Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Cevizli Baklava'] }
+      },
+      3: {
+        breakfast: { eat: ['Omlet', 'Mevsim Sebzeleri Söğüş', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Çikolatalı Milföy Börek'] },
+        dinner: { eat: ['Tavuk Sote (İslim Kebaptan daha yağsız)', 'Yoğurt'], limit: ['Gelin Çorbası', 'Bulgur Pilavı (Yarım Porsiyon)'], avoid: ['Ekstra Ekmek'] }
+      },
+      4: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kızartması', 'Karışık Pizza'] },
+        dinner: { eat: ['Tavuk Tantuni + Söğüş & Sumaklı Soğan', 'Toyga veya Mercimek Çorbası'], limit: ['Salçalı Spagetti (Yarım Porsiyon)'], avoid: ['Supangle'] }
+      },
+      5: {
+        breakfast: { eat: ['Peynirli Omlet', 'Domates-Salatalık', 'Yöresel Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Karışık Kızartma', 'Pişi'] },
+        dinner: { eat: ['Tavuk Haşlama (En temiz protein!)', 'Karışık Salata (Limonlu)'], limit: ['Tutmaç Çorbası', 'Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Çoban Kavurma Küp Patatesi'] }
+      },
+      6: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Kaşar Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Biberli Sucuk Kavurma', 'Patatesli/Peynirli Börek'] },
+        dinner: { eat: ['Fırın Tavuk (Kajun patatesi az al)', 'Ayran'], limit: ['Çeşmi Nigar Çorbası', 'Mercimekli Bulgur Pilavı (Yarım)'], avoid: ['Patates + Pilavı birlikte bitirme'] }
+      },
+      7: {
+        tip: '💡 Bugün akşam et/tavuk yok. Protein hedefi için gün içine 1 kase yoğurt veya 2 haşlanmış yumurta eklemeye çalış.',
+        breakfast: { eat: ['Sade Omlet', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Salatası', 'Zeytinli/Peynirli Açma'] },
+        dinner: { eat: ['Etsiz Nohut Yemeği', 'Cacık'], limit: ['Domates Çorbası', 'Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Kremşantili Haşhaşlı Revani'] }
+      },
+      8: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Mevsim Sebzeleri Söğüş', 'Labne Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Pankek + Bal & Tereyağ'] },
+        dinner: { eat: ['Köri Soslu Tavuk', 'Mandalina'], limit: ['Ezogelin Çorbası', 'Salçalı Makarna (Yarım Porsiyon)'], avoid: ['Mücver', 'Ekstra Ekmek'] }
+      },
+      9: {
+        breakfast: { eat: ['Menemen', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kızartması', 'Çikolatalı Milföy Börek'] },
+        dinner: { eat: ['Püreli Kebap (Kırmızı Et - Püreyi az al)', 'Mercimek Çorbası'], limit: ['Bulgur Pilavı (Yarım Porsiyon)'], avoid: ['Çıtır Tavuk & Patates Kroket', 'Sütlaç'] }
+      },
+      10: {
+        breakfast: { eat: ['Yumurta Salatası (Yeşillikli)', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Sosis Kızartma', 'Sade Poğaça'] },
+        dinner: { eat: ['Tavuklu Orman Kebabı', 'Karışık Salata (Limonlu)'], limit: ['Tutmaç Çorbası', 'Mısırlı Pilav (Yarım Porsiyon)'], avoid: ['Ekstra Ekmek'] }
+      },
+      11: {
+        breakfast: { eat: ['Kaşarlı Omlet', 'Domates-Salatalık', 'Krem Peynir + Zeytin'], limit: ['Haşlanmış Patates (Yarım Porsiyon)'], avoid: ['Simit'] },
+        dinner: { eat: ['Izgara Köfte + Salata (veya Tavuk Fajita)'], limit: ['Mahluta Çorbası', 'Salçalı Makarna (Yarım Porsiyon)'], avoid: ['Vişne Komposto (Şekerli)'] }
+      },
+      12: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Yöresel Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Çığırtma + Reçel', 'Patatesli/Peynirli Börek'] },
+        dinner: { eat: ['Et / Tavuk Sote', 'Ayran'], limit: ['Mercimek Çorbası', 'Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Ekstra Ekmek'] }
+      },
+      13: {
+        breakfast: { eat: ['Sucuklu Omlet (Beyaz etli sucuk)', 'Beyaz Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kroket', 'Mozaik Kek'] },
+        dinner: { eat: ['Tavuk Şiş (Rus salatasını alma!) veya Çökertme Kebabı (Patatesi az)', 'Mandalina / Muz'], limit: ['Ezogelin Çorbası', 'Bulgur Pilavı (Yarım)'], avoid: ['Rus Salatası', 'Soslu Karışık Kızartma'] }
+      },
+      14: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Mevsim Sebzeleri Söğüş', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Sade Poğaça + Reçel'] },
+        dinner: { eat: ['Tavuk Tantuni + Söğüş & Sumaklı Soğan', 'Toyga Çorbası'], limit: ['Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Karnabahar Pane', 'Meyve Suyu'] }
+      },
+      15: {
+        breakfast: { eat: ['Sade Omlet', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kızartması', 'Çikolatalı Milföy Börek'] },
+        dinner: { eat: ['İzmir Köfte (Patatesi az) veya Beşamel Tavuk (Sosu sıyır)', 'Yayla Çorbası'], limit: ['Yoğurtlu Erişte (Yarım Porsiyon)'], avoid: ['Şekerpare'] }
+      },
+      16: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Yöresel Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Sosis Kızartma', 'Simit'] },
+        dinner: { eat: ['Tavuk Burger (Üst ekmeği çıkarıp ye) + Söğüş', 'Ezogelin Çorbası'], limit: ['Kısır + Turşu (Yarım Porsiyon)'], avoid: ['Karışık Kızartma', 'Cevizli Tahinli Kabak Tatlısı'] }
+      },
+      17: {
+        breakfast: { eat: ['Peynirli Omlet', 'Labne Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Salatası', 'Karışık Pizza'] },
+        dinner: { eat: ['Tavuk Sote (Patlıcan kebabından daha hafif)', 'Ayran'], limit: ['Süzme Mercimek Çorbası', 'Pirinç Pilavı (Yarım)'], avoid: ['Ekstra Ekmek'] }
+      },
+      18: {
+        tip: '💡 Bugün akşam ana yemek etsiz (Kuru Fasulye). Cuma antrenmanı sonrası ekstra ton balığı, yoğurt veya yumurta eklemen çok iyi olur.',
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Karışık Kızartma', 'Dereotlu Poğaça'] },
+        dinner: { eat: ['Şehriyeli Tavuk Çorbası', 'Etsiz Kuru Fasulye', 'Karışık Turşu'], limit: ['Bulgur Pilavı (Yarım Porsiyon)'], avoid: ['Cevizli Baklava', 'Sebze Graten'] }
+      },
+      19: {
+        breakfast: { eat: ['Sucuklu Omlet', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Cevizli Üzümlü Kek', 'Patatesli/Peynirli Börek'] },
+        dinner: { eat: ['Fırın Tavuk (Elma dilim patatesi az al)', 'Mandalina'], limit: ['Ezogelin Çorbası', 'Salçalı Makarna (Yarım)'], avoid: ['Patates + Makarnayı birlikte bitirme'] }
+      },
+      20: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Domates-Salatalık', 'Yöresel Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kavurması', 'Pişi'] },
+        dinner: { eat: ['Kıymalı Kibrit Kebabı (Kibrit patatesi ayır)', 'Toyga veya Mercimek Çorbası'], limit: ['Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Çıtır Tavuk', 'Bademli Keşkül'] }
+      },
+      21: {
+        breakfast: { eat: ['Kaşarlı Omlet', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Salçalı Sosis', 'Zeytinli/Peynirli Açma'] },
+        dinner: { eat: ['Ana Et / Tavuk Yemeği (Patates püresini az al)', 'Yayla Çorbası'], limit: ['Erişte (Yarım Porsiyon)'], avoid: ['Brownie'] }
+      },
+      22: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Beyaz Peynir + Zeytin', 'Şekersiz Çay & Su'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kızartması', 'Sade Kek'] },
+        dinner: { eat: ['Tavuk Tantuni + Söğüş (veya Kırmızı Et)', 'Acısız Ezme'], limit: ['Ezogelin Çorbası', 'Bulgur Pilavı (Yarım)'], avoid: ['Soslu Karışık Kızartma'] }
+      },
+      23: {
+        breakfast: { eat: ['Menemen', 'Krem Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Tatlı/Tuzlu Kurabiye', 'Simit'] },
+        dinner: { eat: ['Köri Soslu Tavuk', 'Karışık Salata (Limonlu)'], limit: ['Mercimek veya Toyga Çorbası', 'Salçalı Makarna (Yarım)'], avoid: ['Ekstra Ekmek'] }
+      },
+      24: {
+        breakfast: { eat: ['Haşlanmış Yumurta + Domates-Salatalık', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kroket', 'Patatesli/Peynirli Börek'] },
+        dinner: { eat: ['Fırın Köfte (Kırmızı Et) + Söğüş', 'Haydari'], limit: ['Sebze Çorbası', 'Salçalı Bulgur Pilavı (Yarım)'], avoid: ['Şinitzel & Soğan Halkası'] }
+      },
+      25: {
+        tip: '💡 Bugün akşam ana yemek etsiz (Nohut). Cuma antrenmanı sonrası ekstra protein (ton balığı, lor veya yumurta) destekle.',
+        breakfast: { eat: ['Sade Omlet', 'Yöresel Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Tepsi Kumpir', 'Pankek + Sürülebilir Çikolata'] },
+        dinner: { eat: ['Nohut Yemeği', 'Yoğurt'], limit: ['Ezogelin Çorbası', 'Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Revani'] }
+      },
+      26: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Mevsim Sebzeleri Söğüş', 'Beyaz Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Sade Poğaça + Bal & Tereyağ'] },
+        dinner: { eat: ['Tavuklu Çökertme Kebabı (Yoğurtlu - Patatesi az)', 'Marul'], limit: ['Mercimek Çorbası', 'Salçalı Spagetti (Yarım)'], avoid: ['Çiğköfte (Ekstra karbonhidrat)'] }
+      },
+      27: {
+        breakfast: { eat: ['Peynirli Omlet', 'Kaşar Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Salatası', 'Milföy Börek'] },
+        dinner: { eat: ['Et Tantuni (Püreyi az al) veya Soslu Tavuk', 'Karışık Salata (Limonlu)'], limit: ['Yayla veya Ezogelin Çorbası', 'Bulgur Pilavı (Yarım)'], avoid: ['Ekstra Ekmek'] }
+      },
+      28: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Beyaz Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Sosis Kızartma', 'Dereotlu Poğaça'] },
+        dinner: { eat: ['Hamburger Köfte (Sadece etini ye, patates/soğan halkası alma!)', 'Toyga Çorbası'], limit: ['Sebzeli Makarna (Yarım Porsiyon)'], avoid: ['Kibrit Patates & Soğan Halkası', 'Meyve Suyu'] }
+      },
+      29: {
+        breakfast: { eat: ['Sucuklu Omlet', 'Yöresel Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kavurması', 'Pişi + Reçel'] },
+        dinner: { eat: ['Köfteli Lebeniye Çorbası (Etli!)', 'Kuru Fasulye', 'Turşu'], limit: ['Pirinç Pilavı (Yarım Porsiyon)'], avoid: ['Cevizli Baklava'] }
+      },
+      30: {
+        breakfast: { eat: ['Haşlanmış Yumurta', 'Labne Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Haşhaşlı Çörek', 'Karışık Pizza'] },
+        dinner: { eat: ['Kekikli Tavuk', 'Karnabahar Brokoli Salatası'], limit: ['Ezogelin Çorbası', 'Yoğurtlu Mantı (Yarım Porsiyon)'], avoid: ['Fırında Mantarlı Patates'] }
+      },
+      31: {
+        breakfast: { eat: ['Kaşarlı Omlet', 'Beyaz Peynir + Zeytin'], limit: ['Çeyrek Ekmek (Yarısı)'], avoid: ['Patates Kızartması', 'Peynirli/Ispanaklı Börek'] },
+        dinner: { eat: ['Külbastı veya Şehzade Kebabı (Kırmızı Et)', 'Tutmaç Çorbası'], limit: ['Bulgur Pilavı (Yarım Porsiyon)'], avoid: ['Fırın Sütlaç'] }
+      }
+    };
+
+    // =========================================================================
+    // 2. DURUM YÖNETİMİ (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'spor_yemekhane_kocu_v4';
+
+    function getDefaultState() {
+      const todayDay = new Date().getDate();
+      return {
+        activeTab: 'home',
+        selectedDayId: 'tue',
+        selectedDiningDay: (todayDay >= 1 && todayDay <= 31) ? todayDay : 1,
+        workoutStreak: 0,
+        workoutDates: {},
+        cleanDays: {},
+        completedDaysThisWeek: {},
+        currentWeightKg: 107.0,
+        bulkBannerDismissed: false,
+        machinePhotos: {},
+        exerciseWeights: {},
+        exerciseCoach: {},
+        diningMenus: {},
+        machineFilter: 'all'
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Hafıza doldu! Bazı fotoğraflar kaydedilemedi.', true);
+      }
+    }
+
+    // Aktif Antrenman Oturumu (bellekte)
+    let session = {
+      dayId: state.selectedDayId,
+      exIndex: 0,
+      completedSets: {}, // { exId: number }
+      cardioStage: false
+    };
+
+    // Dinlenme Modalı Değişkenleri
+    let restTimerInterval = null;
+    let restSecondsLeft = 90;
+    let restSetSaved = false;
+    let selectedLogWeight = null;
+    let selectedLogReps = 12;
+    let selectedLogFeel = 'ideal';
+    let pendingPhotoMachineId = null;
+
+    // =========================================================================
+    // 3. YARDIMCI FONKSİYONLAR
+    // =========================================================================
+    function getTodayISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function calcCleanStreak() {
+      let streak = 0;
+      for (let i = 0; i < 60; i++) {
+        const iso = getTodayISO(-i);
+        if (state.cleanDays[iso] === true) {
+          streak++;
+        } else if (i === 0) {
+          continue; // Bugün henüz işaretlenmediyse dünden say
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[60] max-w-sm w-[90%] px-4 py-3 rounded-2xl border text-xs font-extrabold text-white shadow-2xl text-center ${
+        isError ? 'bg-rose-950 border-rose-500/60' : 'bg-zinc-900 border-emerald-500/50'
+      }`;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      } catch (e) {}
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. SEKME GEÇİŞLERİ
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+
+      ['home', 'workout', 'dining', 'machines'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 transition';
+        } else {
+          navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200 transition';
+        }
+      });
+
+      if (tab === 'home') renderHomeView();
+      if (tab === 'workout') renderWorkoutView();
+      if (tab === 'dining') renderDiningView();
+      if (tab === 'machines') renderMachinesView();
+    }
+
+    // =========================================================================
+    // 5. ANA SAYFA MANTIĞI
+    // =========================================================================
+    function toggleTodayClean() {
+      const today = getTodayISO(0);
+      const nextVal = !(state.cleanDays[today] === true);
+      state.cleanDays[today] = nextVal;
+      saveState();
+      renderHomeView();
+      renderDiningView();
+      if (nextVal) showToast('🥗 Süpersin! Bugün Temiz Beslenme Serisine eklendi.');
+      else showToast('Bugünün temiz beslenme işareti kaldırıldı.');
+    }
+
+    function toggleTodayWorkoutQuick() {
+      const today = getTodayISO(0);
+      if (state.workoutDates[today]) {
+        delete state.workoutDates[today];
+        state.workoutStreak = Math.max(0, (state.workoutStreak || 1) - 1);
+        showToast('Bugünün antrenman işareti kaldırıldı.');
+      } else {
+        state.workoutDates[today] = true;
+        state.workoutStreak = (state.workoutStreak || 0) + 1;
+        state.completedDaysThisWeek[state.selectedDayId] = true;
+        showToast('🔥 Harika! Bugün Antrenman Serisine eklendi.');
+      }
+      saveState();
+      renderHomeView();
+    }
+
+    function dismissBulkBanner() {
+      state.bulkBannerDismissed = true;
+      saveState();
+      renderHomeView();
+    }
+
+    function selectHomeDay(dayId) {
+      state.selectedDayId = dayId;
+      session.dayId = dayId;
+      session.exIndex = 0;
+      session.cardioStage = false;
+      saveState();
+      renderHomeView();
+    }
+
+    function startSelectedWorkout() {
+      session.dayId = state.selectedDayId;
+      switchTab('workout');
+    }
+
+    function openWeightModal() {
+      document.getElementById('weight-modal-input').value = state.currentWeightKg;
+      document.getElementById('weight-modal').classList.remove('hidden');
+    }
+
+    function saveCurrentWeight() {
+      const val = parseFloat(document.getElementById('weight-modal-input').value);
+      if (isNaN(val) || val < 40 || val > 250) {
+        showToast('Geçerli bir kilo değeri gir.', true);
+        return;
+      }
+      state.currentWeightKg = val;
+      saveState();
+      closeModal('weight-modal');
+      renderHomeView();
+      showToast(`⚖️ Güncel kilon ${val.toFixed(1)} kg olarak kaydedildi.`);
+    }
+
+    function renderHomeView() {
+      const today = getTodayISO(0);
+      const dayNames = ['Pazar', 'Pzt', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cmt'];
+      const now = new Date();
+      document.getElementById('home-today-badge').textContent = `${now.getDate()} Aralık · ${dayNames[now.getDay()]}`;
+
+      // Sol Kart: Antrenman Serisi
+      const didWorkoutToday = !!state.workoutDates[today];
+      document.getElementById('home-workout-streak').textContent = `${state.workoutStreak || 0} gün`;
+      const woQuickBtn = document.getElementById('home-btn-workout-quick');
+      if (didWorkoutToday) {
+        woQuickBtn.textContent = 'Tamamlandı ✓';
+        woQuickBtn.className = 'w-full py-2.5 px-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 font-extrabold text-xs text-center';
+      } else {
+        woQuickBtn.textContent = 'Bugünü İşaretle';
+        woQuickBtn.className = 'w-full py-2.5 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-zinc-950 font-extrabold text-xs text-center';
+      }
+
+      // Sağ Kart: Temiz Beslenme Serisi
+      const cleanStreak = calcCleanStreak();
+      const isCleanToday = state.cleanDays[today] === true;
+      document.getElementById('home-clean-streak').textContent = `${cleanStreak} gün`;
+      const cleanBtn = document.getElementById('home-btn-clean-toggle');
+      if (isCleanToday) {
+        cleanBtn.textContent = 'Tamamlandı ✓';
+        cleanBtn.className = 'w-full py-2.5 px-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-extrabold text-xs text-center';
+      } else {
+        cleanBtn.textContent = 'Bugünü İşaretle';
+        cleanBtn.className = 'w-full py-2.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition text-zinc-950 font-extrabold text-xs text-center';
+      }
+
+      // Toplu Fotoğraf Şeridi
+      const loadedPhotoCount = Object.keys(state.machinePhotos || {}).length;
+      const bulkBanner = document.getElementById('home-bulk-photo-banner');
+      bulkBanner.classList.toggle('hidden', loadedPhotoCount > 0 || state.bulkBannerDismissed);
+
+      // Haftalık 4 Gün Şeridi
+      const doneCount = Object.values(state.completedDaysThisWeek || {}).filter(Boolean).length;
+      document.getElementById('home-week-progress').textContent = `${doneCount} / 4 Gün`;
+
+      document.getElementById('home-day-pills').innerHTML = WORKOUT_DAYS.map(d => {
+        const isSel = d.id === state.selectedDayId;
+        const isDone = !!state.completedDaysThisWeek[d.id];
+        return `
+          <button onclick="selectHomeDay('${d.id}')" class="py-2.5 px-1 rounded-xl border text-center transition active:scale-95 ${
+            isSel
+              ? 'bg-emerald-500/15 border-emerald-500 text-emerald-400'
+              : 'bg-zinc-950 border-zinc-800 text-zinc-400'
+          }">
+            <div class="text-xs font-black">${d.short}</div>
+            <div class="text-[10px] font-bold mt-0.5">${isDone ? '✓ Bitti' : (d.id === 'tue' || d.id === 'fri' ? 'Üst' : 'Alt')}</div>
+          </button>
+        `;
+      }).join('');
+
+      const selDay = WORKOUT_DAYS.find(d => d.id === state.selectedDayId) || WORKOUT_DAYS[0];
+      document.getElementById('home-selected-day-title').textContent = selDay.title;
+      document.getElementById('home-selected-day-sub').textContent = `${selDay.exercises.length} Hareket + 30 dk Kardiyo · ${selDay.subtitle}`;
+      const isSelDone = !!state.completedDaysThisWeek[selDay.id];
+      const statusBadge = document.getElementById('home-selected-day-status');
+      statusBadge.textContent = isSelDone ? 'Tamamlandı ✓' : 'Hazır';
+      statusBadge.className = isSelDone
+        ? 'px-2 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 shrink-0'
+        : 'px-2 py-1 rounded-lg text-[10px] font-extrabold bg-zinc-800 text-zinc-300 shrink-0';
+
+      // Kilo Hedefi
+      const w = state.currentWeightKg || 107.0;
+      const startW = 107.0;
+      const targetW = 90.0;
+      const diff = Math.max(0, w - targetW);
+      const pct = Math.min(100, Math.max(4, ((startW - w) / (startW - targetW)) * 100));
+      document.getElementById('home-current-weight').textContent = `${w.toFixed(1)} kg`;
+      document.getElementById('home-weight-diff').textContent = diff > 0 ? `Hedefe ${diff.toFixed(1)} kg` : '🎉 Hedefe Ulaştın!';
+      document.getElementById('home-weight-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 6. TEK HAREKET ANTRENMAN & ZORUNLU DİNLENME EKRANI
+    // =========================================================================
+    function getCurrentDayObj() {
+      return WORKOUT_DAYS.find(d => d.id === session.dayId) || WORKOUT_DAYS[0];
+    }
+
+    function getCurrentExercise() {
+      const day = getCurrentDayObj();
+      return day.exercises[session.exIndex] || day.exercises[0];
+    }
+
+    function renderWorkoutView() {
+      const day = getCurrentDayObj();
+      document.getElementById('wo-day-label').textContent = day.title;
+
+      // Toplam tamamlanan hareket sayısı
+      const completedExCount = day.exercises.filter(e => (session.completedSets[e.id] || 0) >= e.sets).length;
+      const allDone = completedExCount >= day.exercises.length || session.cardioStage;
+
+      const pct = Math.round((completedExCount / day.exercises.length) * 100);
+      document.getElementById('wo-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('wo-active-card').classList.toggle('hidden', allDone);
+      document.getElementById('wo-cardio-card').classList.toggle('hidden', !allDone);
+
+      if (allDone) {
+        document.getElementById('wo-progress-text').textContent = 'Kardiyo Aşaması (30 dk)';
+        return;
+      }
+
+      const ex = getCurrentExercise();
+      const doneSets = session.completedSets[ex.id] || 0;
+      const activeSetNum = Math.min(ex.sets, doneSets + 1);
+
+      document.getElementById('wo-progress-text').textContent = `Hareket ${session.exIndex + 1} / ${day.exercises.length}`;
+      document.getElementById('wo-ex-name').textContent = ex.name;
+      document.getElementById('wo-ex-target').textContent = `Hedef: ${ex.sets} Set × ${ex.reps} Tekrar · ${ex.rest} sn Dinlenme`;
+      document.getElementById('wo-ex-setup').textContent = ex.setup;
+      document.getElementById('wo-set-counter').textContent = `Set ${activeSetNum} / ${ex.sets}`;
+
+      // Makine Numarası Rozeti
+      const machine = MACHINES.find(m => m.id === ex.machineId);
+      const noBadge = document.getElementById('wo-machine-no');
+      noBadge.textContent = machine ? machine.no : 'Vücut Ağırlığı';
+
+      // Fotoğraf (Kayıtlı -> images/ klasörü -> Özel Renkli SVG)
+      const imgEl = document.getElementById('wo-machine-img');
+      const svgWrap = document.getElementById('wo-machine-svg-wrap');
+      const photoBtn = document.getElementById('wo-photo-btn');
+
+      const imgSrc = getMachineImageSrc(ex.machineId);
+      const hasSaved = !!(ex.machineId && state.machinePhotos[ex.machineId]);
+      svgWrap.innerHTML = getMachineSvg(ex.machineId);
+
+      if (imgSrc) {
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          svgWrap.classList.remove('hidden');
+        };
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          svgWrap.classList.add('hidden');
+        };
+        imgEl.src = imgSrc;
+        imgEl.classList.remove('hidden');
+        svgWrap.classList.add('hidden');
+        photoBtn.textContent = hasSaved ? '📷 Değiştir' : '📷 Fotoğraf Ekle';
+        photoBtn.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        svgWrap.classList.remove('hidden');
+        if (ex.machineId) {
+          photoBtn.textContent = '📷 Fotoğraf Ekle';
+          photoBtn.classList.remove('hidden');
+        } else {
+          photoBtn.classList.add('hidden');
+        }
+      }
+
+      // Koç Kilo Önerisi
+      const coach = state.exerciseCoach[ex.id];
+      const coachText = document.getElementById('wo-coach-text');
+      if (coach && coach.nextAdvice) {
+        coachText.textContent = `Son kayıt: ${coach.lastWeight} kg × ${coach.lastReps} tekrar. ${coach.nextAdvice}`;
+      } else {
+        coachText.textContent = 'İlk kayıt: Formun bozulmadan son 2 tekrarda zorlanacağın ağırlığı seç; sistem sonraki haftayı otomatik hesaplasın.';
+      }
+
+      // Set Noktaları
+      const dotsHtml = [];
+      for (let i = 1; i <= ex.sets; i++) {
+        const isDone = i <= doneSets;
+        const isCurrent = i === activeSetNum;
+        dotsHtml.push(`
+          <div class="py-2 rounded-xl text-center text-xs font-black border ${
+            isDone
+              ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
+              : isCurrent
+                ? 'bg-zinc-800 border-emerald-500 text-white'
+                : 'bg-zinc-950 border-zinc-800 text-zinc-500'
+          }">
+            ${isDone ? `Set ${i} ✓` : `Set ${i}`}
+          </div>
+        `);
+      }
+      document.getElementById('wo-set-dots').innerHTML = dotsHtml.join('');
+    }
+
+    function triggerCurrentExercisePhoto() {
+      const ex = getCurrentExercise();
+      if (ex && ex.machineId) triggerPhotoUpload(ex.machineId);
+    }
+
+    function openExerciseSwitcher() {
+      const day = getCurrentDayObj();
+      document.getElementById('switcher-list').innerHTML = day.exercises.map((ex, idx) => {
+        const doneSets = session.completedSets[ex.id] || 0;
+        const isDone = doneSets >= ex.sets;
+        const isCurrent = idx === session.exIndex;
+        return `
+          <button onclick="jumpToExercise(${idx})" class="w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2 transition active:scale-[0.98] ${
+            isCurrent ? 'bg-emerald-500/15 border-emerald-500' : 'bg-zinc-950 border-zinc-800'
+          }">
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-white truncate">${idx + 1}. ${ex.name}</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5">${doneSets} / ${ex.sets} Set tamamlandı</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg text-[10px] font-black shrink-0 ${
+              isDone ? 'bg-emerald-500/20 text-emerald-400' : isCurrent ? 'bg-emerald-500 text-zinc-950' : 'bg-zinc-800 text-zinc-300'
+            }">${isDone ? 'Bitti ✓' : isCurrent ? 'Aktif' : 'Seç'}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('switcher-modal').classList.remove('hidden');
+    }
+
+    function jumpToExercise(idx) {
+      session.exIndex = idx;
+      session.cardioStage = false;
+      closeModal('switcher-modal');
+      renderWorkoutView();
+    }
+
+    // Tam Ekran Zorunlu Dinlenme & Akıllı Kayıt Modalı
+    function openRestAndLogModal() {
+      const ex = getCurrentExercise();
+      const machine = MACHINES.find(m => m.id === ex.machineId);
+
+      // Varsayılan kiloları yükle
+      if (!state.exerciseWeights[ex.id]) {
+        state.exerciseWeights[ex.id] = machine ? [...machine.defaultWeights] : [0, 5, 10, 15];
+      }
+      const weights = state.exerciseWeights[ex.id];
+      const coach = state.exerciseCoach[ex.id];
+      selectedLogWeight = (coach && coach.lastWeight !== undefined) ? coach.lastWeight : weights[0];
+      selectedLogReps = (coach && coach.lastReps) ? coach.lastReps : 12;
+      selectedLogFeel = 'ideal';
+      restSetSaved = false;
+      restSecondsLeft = ex.rest || 90;
+
+      document.getElementById('rest-decision-box').classList.add('hidden');
+      document.getElementById('rest-custom-weight-input').value = '';
+      renderRestLogSelectors();
+      updateRestTimerUI();
+
+      document.getElementById('rest-modal').classList.remove('hidden');
+
+      clearInterval(restTimerInterval);
+      restTimerInterval = setInterval(() => {
+        if (restSecondsLeft > 0) {
+          restSecondsLeft--;
+          updateRestTimerUI();
+          if (restSecondsLeft === 0) {
+            playBeep();
+          }
+        }
+      }, 1000);
+    }
+
+    function adjustRestTimer(delta) {
+      restSecondsLeft = Math.max(0, restSecondsLeft + delta);
+      updateRestTimerUI();
+      if (restSecondsLeft === 0) playBeep();
+    }
+
+    function renderRestLogSelectors() {
+      const ex = getCurrentExercise();
+      const weights = state.exerciseWeights[ex.id] || [10, 20, 30];
+
+      document.getElementById('rest-selected-weight-badge').textContent = `${selectedLogWeight} kg`;
+      document.getElementById('rest-weight-chips').innerHTML = weights.map(w => `
+        <button onclick="selectLogWeight(${w})" class="px-3.5 py-2 rounded-xl text-xs font-black border transition active:scale-95 ${
+          selectedLogWeight === w
+            ? 'bg-emerald-500 border-emerald-400 text-zinc-950'
+            : 'bg-zinc-950 border-zinc-800 text-zinc-300'
+        }">${w} kg</button>
+      `).join('');
+
+      document.getElementById('rest-selected-reps-badge').textContent = `${selectedLogReps} Tekrar`;
+      const repOptions = [8, 10, 12, 15, 20];
+      document.getElementById('rest-reps-chips').innerHTML = repOptions.map(r => `
+        <button onclick="selectLogReps(${r})" class="py-2.5 rounded-xl text-xs font-black border transition active:scale-95 ${
+          selectedLogReps === r
+            ? 'bg-emerald-500 border-emerald-400 text-zinc-950'
+            : 'bg-zinc-950 border-zinc-800 text-zinc-300'
+        }">${r}</button>
+      `).join('');
+
+      const feels = [
+        { id: 'easy', label: '😎 Çok Kolay' },
+        { id: 'ideal', label: '💪 İdeal' },
+        { id: 'hard', label: '😤 Zorladı' },
+        { id: 'heavy', label: '🥵 Ağır Geldi' }
+      ];
+      document.getElementById('rest-feel-chips').innerHTML = feels.map(f => `
+        <button onclick="selectLogFeel('${f.id}')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold border transition active:scale-95 ${
+          selectedLogFeel === f.id
+            ? 'bg-amber-500 border-amber-400 text-zinc-950'
+            : 'bg-zinc-950 border-zinc-800 text-zinc-300'
+        }">${f.label}</button>
+      `).join('');
+    }
+
+    function selectLogWeight(w) {
+      selectedLogWeight = w;
+      renderRestLogSelectors();
+    }
+
+    function addCustomWeightChip() {
+      const inp = document.getElementById('rest-custom-weight-input');
+      const val = parseFloat(inp.value);
+      if (isNaN(val) || val < 0) return;
+      const ex = getCurrentExercise();
+      if (!state.exerciseWeights[ex.id]) state.exerciseWeights[ex.id] = [];
+      if (!state.exerciseWeights[ex.id].includes(val)) {
+        state.exerciseWeights[ex.id].push(val);
+        state.exerciseWeights[ex.id].sort((a, b) => a - b);
+      }
+      selectedLogWeight = val;
+      inp.value = '';
+      saveState();
+      renderRestLogSelectors();
+    }
+
+    function selectLogReps(r) {
+      selectedLogReps = r;
+      renderRestLogSelectors();
+    }
+
+    function selectLogFeel(f) {
+      selectedLogFeel = f;
+      renderRestLogSelectors();
+    }
+
+    function updateRestTimerUI() {
+      const mins = String(Math.floor(restSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(restSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('rest-timer-display').textContent = `${mins}:${secs}`;
+
+      const statusEl = document.getElementById('rest-timer-status');
+      const btn = document.getElementById('rest-action-btn');
+
+      if (!restSetSaved) {
+        statusEl.textContent = restSecondsLeft > 0
+          ? 'Kasların toparlanıyor, bu arada setini kaydet.'
+          : 'Dinlenme süresi doldu! Kaydedip sıradaki sete geçebilirsin.';
+        btn.textContent = restSecondsLeft > 0
+          ? 'Seti Kaydet (Dinlenme Devam Eder)'
+          : 'Kaydet ve Sıradaki Sete Geç →';
+        btn.className = 'w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] transition text-zinc-950 font-black text-sm shadow-lg';
+      } else if (restSecondsLeft > 0) {
+        statusEl.textContent = 'Setin kaydedildi! Süre bitince sıradaki sete geçeceksin.';
+        btn.textContent = `⏳ Dinlenme Bekleniyor (${mins}:${secs})`;
+        btn.className = 'w-full py-4 rounded-2xl bg-zinc-800 border border-zinc-700 text-zinc-400 font-black text-sm cursor-not-allowed';
+      } else {
+        statusEl.textContent = 'Dinlenme tamamlandı, hazırsın!';
+        btn.textContent = 'Dinlenme Bitti! Sıradaki Sete Geç →';
+        btn.className = 'w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] transition text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/25';
+      }
+    }
+
+    function computeCoachAdvice(weight, reps, feel) {
+      if (feel === 'easy') {
+        const nextW = weight + (weight >= 40 ? 5 : 2.5);
+        return `Sana kolay geldi! Haftaya bir üst kademeye (${nextW} kg) çıkabilirsin.`;
+      }
+      if (feel === 'ideal') {
+        return reps >= 12
+          ? `Form ve tekrar harika! Bir sonraki antrenmanda +2.5 kg artırmayı dene.`
+          : `Tam kıvamında! Aynı kiloda (${weight} kg) 12 tekrarı hedefle.`;
+      }
+      if (feel === 'hard') {
+        return `İyi zorlandın. Haftaya aynı kiloda (${weight} kg) kalarak formu sağlamlaştır.`;
+      }
+      const lowerW = Math.max(0, weight - 2.5);
+      return `Biraz ağır geldi. Bir sonraki sette/haftada ${lowerW} kg ile daha kontrollü ilerle.`;
+    }
+
+    function handleRestModalAction() {
+      const ex = getCurrentExercise();
+
+      if (!restSetSaved) {
+        // Seti kaydet ve koç kararını hesapla
+        const advice = computeCoachAdvice(selectedLogWeight, selectedLogReps, selectedLogFeel);
+        state.exerciseCoach[ex.id] = {
+          lastWeight: selectedLogWeight,
+          lastReps: selectedLogReps,
+          feel: selectedLogFeel,
+          nextAdvice: advice
+        };
+        session.completedSets[ex.id] = (session.completedSets[ex.id] || 0) + 1;
+        saveState();
+
+        restSetSaved = true;
+        document.getElementById('rest-decision-text').textContent = advice;
+        document.getElementById('rest-decision-box').classList.remove('hidden');
+
+        // Eğer süre zaten 0 ise hemen ilerle, değilse zorunlu bekle
+        if (restSecondsLeft > 0) {
+          updateRestTimerUI();
+          return;
+        }
+      }
+
+      // Süre hala > 0 ise geçişe izin verme
+      if (restSecondsLeft > 0) {
+        showToast('⏳ Kasların toparlanması için dinlenme süresini bekle!');
+        return;
+      }
+
+      // Süre 0 ve set kaydedildi -> sıradaki sete veya harekete geç
+      clearInterval(restTimerInterval);
+      document.getElementById('rest-modal').classList.add('hidden');
+      advanceAfterSet();
+    }
+
+    function advanceAfterSet() {
+      const day = getCurrentDayObj();
+      const ex = getCurrentExercise();
+      const doneSets = session.completedSets[ex.id] || 0;
+
+      if (doneSets >= ex.sets) {
+        // Sıradaki bitmemiş hareketi bul
+        const nextIdx = day.exercises.findIndex((e, idx) => idx > session.exIndex && (session.completedSets[e.id] || 0) < e.sets);
+        if (nextIdx !== -1) {
+          session.exIndex = nextIdx;
+          showToast(`✅ ${ex.name} bitti! Sıradaki harekete geçildi.`);
+        } else {
+          const anyLeft = day.exercises.findIndex(e => (session.completedSets[e.id] || 0) < e.sets);
+          if (anyLeft !== -1) {
+            session.exIndex = anyLeft;
+          } else {
+            session.cardioStage = true;
+          }
+        }
+      }
+      renderWorkoutView();
+    }
+
+    function finishWorkoutDay() {
+      const today = getTodayISO(0);
+      if (!state.workoutDates[today]) {
+        state.workoutDates[today] = true;
+        state.workoutStreak = (state.workoutStreak || 0) + 1;
+      }
+      state.completedDaysThisWeek[session.dayId] = true;
+      session.completedSets = {};
+      session.exIndex = 0;
+      session.cardioStage = false;
+      saveState();
+      showToast('🔥 Tebrikler! Antrenman tamamlandı ve seriye eklendi.');
+      switchTab('home');
+    }
+
+    // =========================================================================
+    // 7. YEMEKHANE REHBERİ (KAYDIRILABİLİR GÜN ŞERİDİ + OTOMATİK SINIFLANDIRMA)
+    // =========================================================================
+    function classifyDish(name) {
+      const n = name.toLowerCase();
+      const avoidWords = ['tatlı', 'baklava', 'revani', 'kemalpaşa', 'tulumba', 'sütlaç', 'kadayıf', 'börek', 'poğaça', 'kızartma', 'patates kızart', 'pide', 'lahmacun', 'kek', 'pasta', 'helva', 'şekerpare', 'trileçe', 'pudding', 'puding'];
+      const limitWords = ['pilav', 'makarna', 'erişte', 'spagetti', 'püre', 'çorba', 'ekmek', 'mantı', 'kuskus', 'keşkek'];
+
+      if (avoidWords.some(w => n.includes(w))) {
+        return { level: 'red', badge: 'Kaçın', tip: 'Yüksek şeker veya hamur/yağ içerir; pas geç.', cls: 'bg-rose-500/10 border-rose-500/30 text-rose-400' };
+      }
+      if (limitWords.some(w => n.includes(w))) {
+        return { level: 'yellow', badge: 'Yarım Porsiyon', tip: 'Enerji verir ama yarım kepçe/porsiyonla sınırla.', cls: 'bg-amber-500/10 border-amber-500/30 text-amber-400' };
+      }
+      return { level: 'green', badge: 'Tam Tüket', tip: 'Protein veya lif kaynağı; tabağının ana parçası olsun.', cls: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' };
+    }
+
+    function scrollDiningDays(amount) {
+      const strip = document.getElementById('dining-days-strip');
+      if (strip) strip.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    function selectDiningDay(dayNum) {
+      state.selectedDiningDay = dayNum;
+      saveState();
+      renderDiningView();
+    }
+
+    function renderDiningView() {
+      const strip = document.getElementById('dining-days-strip');
+      const selDay = state.selectedDiningDay || 1;
+
+      const pills = [];
+      for (let d = 1; d <= 31; d++) {
+        const isSel = d === selDay;
+        const hasCustom = !!(state.diningMenus[d] && state.diningMenus[d].length);
+        pills.push(`
+          <button onclick="selectDiningDay(${d})" id="dining-day-pill-${d}" class="shrink-0 w-12 h-12 rounded-xl border flex flex-col items-center justify-center transition active:scale-95 ${
+            isSel
+              ? 'bg-emerald-500 border-emerald-400 text-zinc-950'
+              : 'bg-zinc-900 border-zinc-800 text-zinc-300'
+          }">
+            <span class="text-sm font-black leading-none">${d}</span>
+            <span class="text-[9px] font-bold mt-1 ${isSel ? 'text-zinc-900' : 'text-zinc-500'}">${hasCustom ? '●' : 'Ara'}</span>
+          </button>
+        `);
+      }
+      strip.innerHTML = pills.join('');
+
+      // Seçili günü görünür alana getir
+      const activePill = document.getElementById(`dining-day-pill-${selDay}`);
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      document.getElementById('dining-selected-title').textContent = `${selDay} Aralık Menüsü`;
+      const customList = state.diningMenus[selDay];
+      const tipBox = document.getElementById('dining-coach-tip');
+
+      if (customList && customList.length) {
+        document.getElementById('dining-day-note').textContent = 'Özel Eklenen';
+        tipBox.classList.add('hidden');
+        document.getElementById('dining-items-list').innerHTML = customList.map(item => {
+          const info = classifyDish(item);
+          return `
+            <div class="rounded-xl border p-3 flex items-start justify-between gap-2.5 ${info.cls}">
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-white">${item}</div>
+                <div class="text-[11px] text-zinc-300 mt-0.5">${info.tip}</div>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-zinc-950/60 text-[10px] font-black shrink-0">${info.badge}</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const plan = DECEMBER_DINING_PLAN[selDay] || DECEMBER_DINING_PLAN[1];
+        document.getElementById('dining-day-note').textContent = 'Seçilmiş Plan ✓';
+
+        if (plan.tip) {
+          tipBox.textContent = plan.tip;
+          tipBox.classList.remove('hidden');
+        } else {
+          tipBox.classList.add('hidden');
+        }
+
+        const renderMealBlock = (title, icon, meal) => `
+          <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-3.5 space-y-2.5">
+            <div class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
+              <span>${icon}</span>
+              <span>${title}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${meal.eat.map(i => `
+                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-white">${i}</span>
+                  <span class="text-[10px] font-black text-emerald-400 shrink-0">🟢 SEÇ</span>
+                </div>
+              `).join('')}
+              ${meal.limit.map(i => `
+                <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-zinc-200">${i}</span>
+                  <span class="text-[10px] font-black text-amber-400 shrink-0">🟡 YARIM</span>
+                </div>
+              `).join('')}
+              ${meal.avoid.map(i => `
+                <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 px-3 py-2 flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-zinc-400 line-through">${i}</span>
+                  <span class="text-[10px] font-black text-rose-400 shrink-0">🔴 PAS GEÇ</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('dining-items-list').innerHTML =
+          renderMealBlock('Kahvaltı (Sabah)', '☀️', plan.breakfast) +
+          renderMealBlock('Akşam Yemeği', '🌙', plan.dinner);
+      }
+
+      // Temiz beslenme butonu durumu
+      const today = getTodayISO(0);
+      const isCleanToday = state.cleanDays[today] === true;
+      const cleanBtn = document.getElementById('dining-clean-btn');
+      if (isCleanToday) {
+        cleanBtn.textContent = '🥗 Bugün Temiz Beslenme Tamamlandı ✓';
+        cleanBtn.className = 'w-full py-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-black text-sm';
+      } else {
+        cleanBtn.textContent = '🥗 Bugün Kaçamak Yapmadım (Seriye Ekle)';
+        cleanBtn.className = 'w-full py-3.5 rounded-2xl bg-emerald-500 text-zinc-950 font-black text-sm active:scale-[0.98] transition';
+      }
+    }
+
+    function openMenuPasteModal() {
+      const selDay = state.selectedDiningDay || 1;
+      document.getElementById('menu-modal-title').textContent = `${selDay} Aralık Menüsü Ekle`;
+      const existing = state.diningMenus[selDay];
+      document.getElementById('menu-paste-textarea').value = existing ? existing.join('\n') : '';
+      document.getElementById('menu-modal').classList.remove('hidden');
+    }
+
+    function savePastedMenu() {
+      const selDay = state.selectedDiningDay || 1;
+      const lines = document.getElementById('menu-paste-textarea').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+      if (!lines.length) {
+        showToast('En az bir yemek satırı yazmalısın.', true);
+        return;
+      }
+      state.diningMenus[selDay] = lines;
+      saveState();
+      closeModal('menu-modal');
+      renderDiningView();
+      showToast(`🍽️ ${selDay} Aralık menüsü kaydedildi ve sınıflandırıldı!`);
+    }
+
+    // =========================================================================
+    // 8. ALET REHBERİ & TOPLU FOTOĞRAF EŞLEŞTİRME
+    // =========================================================================
+    function setMachineFilter(f) {
+      state.machineFilter = f;
+      renderMachinesView();
+    }
+
+    function renderMachinesView() {
+      const q = (document.getElementById('machine-search-input').value || '').toLowerCase().trim();
+      const f = state.machineFilter || 'all';
+
+      ['all', 'upper', 'lower'].forEach(key => {
+        const btn = document.getElementById(`mfilter-${key}`);
+        if (key === f) {
+          btn.className = 'py-2 rounded-xl text-xs font-extrabold border bg-emerald-500/15 border-emerald-500 text-emerald-400 transition';
+        } else {
+          btn.className = 'py-2 rounded-xl text-xs font-extrabold border bg-zinc-900 border-zinc-800 text-zinc-400 transition';
+        }
+      });
+
+      const filtered = MACHINES.filter(m => {
+        if (f !== 'all' && m.category !== f) return false;
+        if (!q) return true;
+        return (
+          m.name.toLowerCase().includes(q) ||
+          m.no.toLowerCase().includes(q) ||
+          m.muscle.toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById('machines-grid').innerHTML = filtered.map(m => {
+        const imgSrc = getMachineImageSrc(m.id);
+        const hasSaved = !!state.machinePhotos[m.id];
+        return `
+          <div class="rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
+            <div class="relative w-full h-44 bg-zinc-950 flex items-center justify-center border-b border-zinc-800">
+              ${imgSrc
+                ? `<img src="${imgSrc}" alt="${m.name}" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover" />
+                   <div class="hidden w-full h-full flex items-center justify-center">${getMachineSvg(m.id)}</div>`
+                : `<div class="w-full h-full flex items-center justify-center">${getMachineSvg(m.id)}</div>`
+              }
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-black">${m.no}</span>
+              <button onclick="triggerPhotoUpload('${m.id}')" class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-zinc-950/90 backdrop-blur-sm border border-zinc-700 text-xs font-bold text-white active:scale-95">
+                📷 ${hasSaved ? 'Değiştir' : 'Fotoğraf Ekle'}
+              </button>
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-white">${m.name}</h3>
+                <span class="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 text-[10px] font-bold shrink-0">${m.muscle}</span>
+              </div>
+              <p class="text-xs text-zinc-300 leading-relaxed"><strong class="text-amber-400">⚙️ Ayar:</strong> ${m.setup}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function compressImageFile(file, maxW = 520, quality = 0.65) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.getElementById('photo-canvas');
+            const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function triggerBulkPhotoUpload() {
+      const input = document.getElementById('bulk-photo-input');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleBulkPhotoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      let matchedCount = 0;
+      for (const file of files) {
+        const machineId = matchFilenameToMachineId(file.name);
+        if (!machineId) continue;
+        try {
+          const dataUrl = await compressImageFile(file, 520, 0.65);
+          state.machinePhotos[machineId] = dataUrl;
+          matchedCount++;
+        } catch (err) {
+          console.error('Fotoğraf sıkıştırma hatası:', err);
+        }
+      }
+
+      saveState();
+      renderHomeView();
+      renderWorkoutView();
+      renderMachinesView();
+
+      if (matchedCount > 0) {
+        showToast(`✅ ${matchedCount} makine fotoğrafı otomatik eşleştirildi ve kaydedildi!`);
+      } else {
+        showToast('Eşleşen WhatsApp dosya adı bulunamadı. Tek tek de ekleyebilirsin.', true);
+      }
+    }
+
+    function triggerPhotoUpload(machineId) {
+      pendingPhotoMachineId = machineId;
+      const input = document.getElementById('photo-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    async function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file || !pendingPhotoMachineId) return;
+      try {
+        state.machinePhotos[pendingPhotoMachineId] = await compressImageFile(file, 520, 0.65);
+        saveState();
+        renderHomeView();
+        renderWorkoutView();
+        renderMachinesView();
+        showToast('📷 Makine fotoğrafı kaydedildi!');
+      } catch (err) {
+        showToast('Fotoğraf yüklenirken bir hata oluştu.', true);
+      }
+    }
+
+    // =========================================================================
+    // 9. PC SENKRONİZASYON (JSON DIŞA / İÇE AKTARMA)
+    // =========================================================================
+    function openSyncModal() {
+      document.getElementById('sync-modal').classList.remove('hidden');
+    }
+
+    function exportSyncJson() {
+      try {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `spor-verilerim-${getTodayISO(0)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        closeModal('sync-modal');
+        showToast('⬇️ Yedek dosyası indirildi!');
+      } catch (err) {
+        showToast('Dışa aktarma sırasında hata oluştu.', true);
+      }
+    }
+
+    function triggerSyncImport() {
+      const input = document.getElementById('sync-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    function importSyncJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (typeof parsed !== 'object' || parsed === null) throw new Error('Geçersiz dosya');
+          state = { ...getDefaultState(), ...parsed };
+          saveState();
+          closeModal('sync-modal');
+          switchTab(state.activeTab || 'home');
+          showToast('✅ Veriler başarıyla yüklendi ve senkronize edildi!');
+        } catch (err) {
+          showToast('Geçersiz JSON yedek dosyası.', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Uygulamayı Başlat
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab(state.activeTab || 'home');
+    });
+  </script>
+</body>
+</html>
